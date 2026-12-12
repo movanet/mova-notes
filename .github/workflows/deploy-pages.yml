@@ -7,8 +7,15 @@ on:
       - master
     paths:
       - 'docs/**'
+      - 'cls-drops/**'
   # Allow manual trigger
   workflow_dispatch:
+  # Midterm citizen-lawsuit drops: rebuild just after midnight WIB (17:05 UTC),
+  # with a second run at 05:05 WIB in case GitHub skips or delays the first.
+  # Only December and January; each run publishes every drop whose date has come.
+  schedule:
+    - cron: '5 17 * 12,1 *'
+    - cron: '5 22 * 12,1 *'
 
 # Sets permissions for GitHub Pages deployment
 permissions:
@@ -55,6 +62,22 @@ jobs:
           else
             echo "No sitemap found - skipping update"
           fi
+
+      - name: Set up Node (for StaticCrypt)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install pandoc
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
+
+      - name: Build password-protected midterm drop pages
+        # Builds into this run's copy of docs/ only; nothing is committed.
+        # Skips itself (and the deploy goes on) if either secret is missing.
+        env:
+          DROP_STAGING_KEY: ${{ secrets.DROP_STAGING_KEY }}
+          DROP_PASSWORD: ${{ secrets.DROP_PASSWORD }}
+        run: python3 cls-drops/build.py
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

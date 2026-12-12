@@ -1,0 +1,33 @@
+{
+  "course": "Hukum Lingkungan: midterm citizen lawsuit 2027",
+  "site_path": "cls-2027",
+  "timezone": "Asia/Jakarta",
+  "parties": {
+    "A": "Penggugat: petani",
+    "B": "Penggugat: pembudidaya ikan",
+    "C": "Penggugat: perawat klinik",
+    "D": "Tergugat: KLH/BPLH",
+    "E": "Tergugat: Gubernur Jawa Barat",
+    "F": "Tergugat: Bupati Citarum Hulu",
+    "G": "Tergugat: DLH Kabupaten Citarum Hulu",
+    "H": "Turut tergugat: PT Tekstil Mandiri",
+    "I": "Turut tergugat: PT Kimia Jaya",
+    "J": "Turut tergugat: PT Kertas Nusa"
+  },
+  "fact_files": {
+    "release": "2026-12-14",
+    "pattern": "{party}-fact-file.md"
+  },
+  "drops": [
+    {"id": "D01", "file": "D01-2026-12-14.md", "release": "2026-12-14"},
+    {"id": "D02", "file": "D02-2026-12-17.md", "release": "2026-12-17"},
+    {"id": "D03", "file": "D03-2026-12-21.md", "release": "2026-12-21"},
+    {"id": "D04", "file": "D04-2026-12-24.md", "release": "2026-12-24"},
+    {"id": "D05", "file": "D05-2026-12-28.md", "release": "2026-12-28"},
+    {"id": "D06", "file": "D06-2026-12-31.md", "release": "2026-12-31"},
+    {"id": "D07", "file": "D07-2027-01-04.md", "release": "2027-01-04"},
+    {"id": "D08", "file": "D08-2027-01-07.md", "release": "2027-01-07"},
+    {"id": "D09", "file": "D09-2027-01-11.md", "release": "2027-01-11"},
+    {"id": "D10", "file": "D10-2027-01-14.md", "release": "2027-01-14"}
+  ]
+}

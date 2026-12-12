@@ -70,3 +70,6 @@ docs-temp/
 .autodeploy/package-lock.json
 .autodeploy/*.log
 .autodeploy/watcher.pid
+
+# Midterm drop tooling (sources stay encrypted in cls-drops/staged/)
+!cls-drops/README.md
